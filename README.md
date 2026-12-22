@@ -34,11 +34,11 @@ There is nothing to install and no build step.
 ├── assets/
 │   ├── fx/                 # DN-01..32: .mp4 + .jpg, and small "-s" versions
 │   ├── fonts/              # Instrument Serif Italic
-│   ├── og.jpg              # link preview, 1200x630
+│   ├── og-image.jpg        # link preview, 1200x630
 │   └── icon-*.png, apple-touch-icon.png
 ├── dev-server.mjs          # local preview with video range support
 ├── vercel.json             # cache and security headers
-├── favicon.svg, site.webmanifest, robots.txt
+├── favicon.svg, site.webmanifest, robots.txt, sitemap.xml
 └── README.md
 ```
 
@@ -66,7 +66,9 @@ node dev-server.mjs 5000     # preview on another port
 
 ## 🌐 Deployment
 
-Import the repository in Vercel with the framework preset "Other", no build command and the root as output directory. Once the domain is known, make `og:image` absolute and add `canonical` and `sitemap.xml`.
+Import the repository in Vercel with the framework preset "Other", no build command and the root as output directory. Pushes to `main` deploy automatically.
+
+Live at https://biblioteca-motion-kappa.vercel.app. If the domain changes, update it in `index.html` (canonical, `og:url`, `og:image`, `twitter:image`), `robots.txt` and `sitemap.xml`. When the share image changes, give the file a new name, because chat apps keep the old one.
 
 ## 📄 License
 
