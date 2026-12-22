@@ -1,0 +1,7 @@
+// Local preview with byte ranges (videos need them): node dev-server.mjs [port]
+import { createServer } from "node:http"; import { createReadStream, statSync } from "node:fs"; import { extname, join, normalize } from "node:path"; import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL(".", import.meta.url)), port = +process.argv[2] || 4173;
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4", ".woff2": "font/woff2", ".txt": "text/plain", ".pdf": "application/pdf", ".webmanifest": "application/manifest+json" };
+createServer((q, r) => { try { let p = normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)); if (p.endsWith("/")) p += "index.html"; const f = join(root, p), size = statSync(f).size, h = { "content-type": types[extname(f)] || "application/octet-stream", "accept-ranges": "bytes", "cache-control": "no-store" }, m = /bytes=(\d+)-(\d*)/.exec(q.headers.range || "");
+  if (m) { const a = +m[1], b = Math.min(size - 1, m[2] ? +m[2] : size - 1); r.writeHead(206, { ...h, "content-range": `bytes ${a}-${b}/${size}`, "content-length": b - a + 1 }); createReadStream(f, { start: a, end: b }).pipe(r); } else { r.writeHead(200, { ...h, "content-length": size }); createReadStream(f).pipe(r); }
+} catch { r.writeHead(404).end("404"); } }).listen(port, "127.0.0.1", () => console.log("http://localhost:" + port));

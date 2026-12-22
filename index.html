@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biblioteca de efeitos · MrGuibbs</title>
+<meta name="description" content="32 efeitos de motion para editar vídeos com o Claude Code. Veja cada um funcionando, copie o pedido e cole no Claude.">
+<meta name="theme-color" content="#05060E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Biblioteca de efeitos · MrGuibbs">
+<meta property="og:description" content="32 efeitos de motion para editar vídeos com o Claude Code.">
+<meta property="og:image" content="/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#efeitos">Pular para os efeitos</a>
+
+<header class="nav lg" data-bend="40" data-bezel="22" data-frost="7">
+  <a class="brand" href="#topo"><img src="/favicon.svg" alt="" width="26" height="26">MrGuibbs</a>
+  <nav aria-label="Seções"><a href="#como">Como funciona</a><a href="#efeitos">Efeitos</a><a href="#receitas">Receitas</a></nav>
+  <a class="btn small" href="#instalar">Instalar</a>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wall" aria-hidden="true"></div>
+    <div class="veil"></div>
+    <div class="hero-copy">
+      <h1><span class="w">Escolha</span> <span class="w">o</span> <span class="w">efeito.</span><br><em class="w">O Claude edita.</em></h1>
+      <p class="lead">32 efeitos prontos para os seus vídeos. Você copia o pedido, cola no Claude Code e ele anima tudo na hora da sua fala.</p>
+      <div class="row"><a class="btn" href="#efeitos">Ver os efeitos</a><a class="btn ghost lg" data-bend="36" data-bezel="20" href="#como">Como funciona</a></div>
+    </div>
+    <div class="lens lg" data-lens data-bend="46" data-frost="0" aria-hidden="true"></div>
+  </section>
+
+  <section class="talk" id="como">
+    <div class="pin">
+      <div class="talk-copy">
+        <h2>Cada efeito entra na palavra que você fala.</h2>
+        <p class="speech" aria-label="Exemplo de fala. Toque nas palavras em destaque."></p>
+        <div class="explain" aria-live="polite"></div>
+      </div>
+      <div class="phone-stage"><div class="glow"></div><div class="phone"><div class="screen"></div></div></div>
+      <div class="dots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="steps wrap">
+    <h2 class="rise">Do celular ao vídeo pronto.</h2>
+    <ol>
+      <li class="step rise"><div class="art a1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Grave</h3><p>Fale para a câmera, com o celular em pé. Não precisa cortar nada.</p></li>
+      <li class="step rise"><div class="art a2"><b></b><b></b><b></b></div><h3>Escolha</h3><p>Veja os efeitos abaixo e adicione os que combinam com a sua fala.</p></li>
+      <li class="step rise"><div class="art a3"><span>Copiar pedido</span></div><h3>Copie</h3><p>A página escreve o pedido completo para você, com as suas palavras.</p></li>
+      <li class="step rise"><div class="art a4"><code></code></div><h3>Cole</h3><p>Cole no Claude Code. Ele mostra o plano, você aprova e ele monta.</p></li>
+    </ol>
+  </section>
+
+  <section class="library wrap" id="efeitos">
+    <h2 class="rise">O que você quer fazer?</h2>
+    <details class="me rise"><summary><span>Seus dados</span><small>Preencha uma vez e eles entram em todos os pedidos</small><i></i></summary>
+      <div class="me-grid">
+        <label>Assunto do vídeo<input id="d-topic" autocomplete="off" placeholder="ex.: como eu edito com IA"></label>
+        <label>Seu @ do Instagram<input id="d-handle" autocomplete="off" autocapitalize="none" placeholder="ex.: seuperfil"></label>
+        <label>Palavra para comentarem<input id="d-word" autocomplete="off" placeholder="ex.: QUERO"></label>
+      </div><p class="hint">Fica salvo só neste navegador.</p>
+    </details>
+    <div class="tools">
+      <div class="seg lg" data-bend="30" data-bezel="18" data-frost="8" role="group" aria-label="Filtrar por objetivo"><span class="thumb"></span></div>
+      <label class="search"><span class="vh">Buscar efeito</span><input type="search" id="q" placeholder="Buscar efeito"></label>
+    </div>
+    <p class="how">Toque em um vídeo para trocar as palavras. Use o + para juntar vários efeitos no mesmo pedido.</p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" hidden>Nenhum efeito com esse nome. <button class="link" id="clear-q">Ver todos</button></p>
+  </section>
+
+  <section class="recipes" id="receitas">
+    <div class="wrap"><h2 class="rise">Sem ideia? Comece por uma receita.</h2><p class="sub rise">Um toque adiciona a sequência inteira. Depois é só trocar as palavras.</p></div>
+    <div class="rec-row wrap"></div>
+  </section>
+
+  <section class="install wrap" id="instalar">
+    <div class="inst-copy rise"><h2>Primeira vez aqui?</h2><p class="sub">Instale a skill uma vez. Abra o Claude Code em uma pasta vazia, cole este pedido e aprove cada comando.</p>
+      <ul><li>Mac, Windows (com WSL2) ou Linux</li><li>Uns 5 GB livres no computador</li><li>Nenhuma API paga além do seu plano do Claude</li></ul>
+      <a class="link" href="https://github.com/mrguibbs/motion-editing-skill" rel="noopener">Ver a skill no GitHub</a></div>
+    <div class="term rise"><div class="term-bar"><i></i><i></i><i></i><button class="btn small copy" id="copy-install">Copiar pedido</button></div><pre id="install-text" tabindex="0"></pre></div>
+  </section>
+</main>
+
+<footer class="wrap"><p>Feito por <a href="https://instagram.com/mrguibbs" rel="noopener">@mrguibbs</a> com a skill motion-editing.</p></footer>
+
+<aside class="dock lg" data-bend="44" data-bezel="24" data-frost="7" aria-label="Seu vídeo" hidden>
+  <button class="dock-list" aria-label="Ver os efeitos escolhidos"><span class="thumbs"></span><span class="dock-n"></span></button>
+  <button class="btn small copy" id="copy-all">Copiar pedido do vídeo</button>
+  <button class="x" id="dock-clear" aria-label="Limpar escolhas"></button>
+</aside>
+
+<dialog class="sheet" id="sheet" aria-labelledby="s-name">
+  <button class="x close" aria-label="Fechar"></button>
+  <div class="s-video"></div>
+  <div class="s-body">
+    <h2 id="s-name"></h2><p class="s-when"></p>
+    <label class="f-text">O que aparece na tela<input id="s-text" autocomplete="off"></label>
+    <label class="f-cue">Quando você falar<input id="s-cue" autocomplete="off"></label>
+    <p class="tip"></p>
+    <div class="out"><p>Seu pedido</p><pre id="s-out" tabindex="0"></pre></div>
+    <div class="row"><button class="btn copy" id="s-copy">Copiar pedido</button><button class="btn ghost" id="s-add"></button></div>
+    <p class="hint">Agora abra o Claude Code na pasta da skill e cole.</p>
+  </div>
+</dialog>
+
+<dialog class="sheet listing" id="listing" aria-labelledby="l-name">
+  <button class="x close" aria-label="Fechar"></button>
+  <h2 id="l-name">Seu vídeo</h2><p class="s-when">Coloque os efeitos na ordem da sua fala.</p>
+  <ol id="l-items"></ol>
+  <div class="out"><p>Seu pedido</p><pre id="l-out" tabindex="0"></pre></div>
+  <div class="row"><button class="btn copy" id="l-copy">Copiar pedido do vídeo</button></div>
+</dialog>
+<div class="vh" id="live" aria-live="polite"></div>
+<noscript><p class="wrap">Ative o JavaScript para ver os efeitos funcionando.</p></noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
