@@ -6,10 +6,13 @@ const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem("fx-" + k
 const me = mem.get("me", {}), vals = mem.get("vals", {}); let picks = mem.get("picks", []).filter(c => by[c]);
 document.documentElement.classList.add("js"); if (!navigator.userAgentData?.brands?.some(b => b.brand === "Chromium")) document.documentElement.classList.add("no-refract");
 
+// raise this when a video changes, so returning visitors do not see the cached one
+const REV = "?2";
+
 // ---- videos: wait for the page itself, load near the screen, play only on screen
 const ready = new Promise(ok => document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true }));
 const io = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on) { if (!v.src) v.src = v.dataset.src; if (!calm) v.play().catch(() => {}); } else if (v.src) v.pause(); }), { rootMargin: "120px" });
-function vid(code, small) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none", poster: `/assets/fx/${code}${small ? "-s" : ""}.jpg` }); v.dataset.src = `/assets/fx/${code}${small ? "-s" : ""}.mp4`; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; if (calm) v.controls = !small; ready.then(() => io.observe(v)); return v; }
+function vid(code, small) { const v = document.createElement("video"); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none", poster: `/assets/fx/${code}${small ? "-s" : ""}.jpg${REV}` }); v.dataset.src = `/assets/fx/${code}${small ? "-s" : ""}.mp4${REV}`; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1; if (calm) v.controls = !small; ready.then(() => io.observe(v)); return v; }
 
 // ---- copy, with the button itself confirming
 async function copy(btn, text) {
@@ -20,12 +23,12 @@ async function copy(btn, text) {
 // ---- hero: a leaning wall of effects, and a glass lens that bends whatever is under it
 const wall = $(".wall"), pool = ["DN-02", "DN-13", "DN-08", "DN-25", "DN-19", "DN-07", "DN-18", "DN-23", "DN-14", "DN-01", "DN-21", "DN-16", "DN-10", "DN-22", "DN-32"], cols = innerWidth < 820 ? 4 : 7;
 for (let c = 0; c < cols; c++) { const col = document.createElement("div"); col.className = "col"; const set = [0, 1, 2].map(i => pool[(c * 4 + i * 3) % pool.length]);
-  [...set, ...set].forEach((code, i) => { if ((i + c) % 3 === 0 && innerWidth > 820) col.append(vid(code, true)); else { const im = new Image(); im.src = `/assets/fx/${code}-s.jpg`; im.alt = ""; col.append(im); } }); wall.append(col); }
+  [...set, ...set].forEach((code, i) => { if ((i + c) % 3 === 0 && innerWidth > 820) col.append(vid(code, true)); else { const im = new Image(); im.src = `/assets/fx/${code}-s.jpg${REV}`; im.alt = ""; col.append(im); } }); wall.append(col); }
 const lens = $(".lens"), hero = $(".hero"), copyEl = $(".hero-copy"); let mx = innerWidth * .72, my = innerHeight * .34, lx = mx, ly = my, px = 0, py = 0, moved = 0;
 hero.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const r = hero.getBoundingClientRect(); mx = e.clientX; my = e.clientY - r.top; moved = performance.now(); });
 
 // ---- speech demo
-const TALK = ["Hoje eu te mostro ", ["três erros", "DN-02", "Um número abre o vídeo de ponta a ponta. A pessoa entende o assunto antes de você terminar a frase."], " de quem usa o ", ["Claude", "DN-08", "Falou o nome da ferramenta, o logo dela aparece girando ao seu lado."], ". Eu corrigi tudo e cheguei a ", ["mil duzentos e cinquenta", "DN-25", "O número rola até o valor, atrás da sua cabeça, enquanto você fala."], " seguidores. Quer aprender? ", ["Comenta quero", "DN-07", "A palavra cai em 3D na hora do convite. Fica claro o que a pessoa precisa fazer."], "."];
+const TALK = ["Hoje eu te mostro ", ["três erros", "DN-02", "Um número abre o vídeo de ponta a ponta. A pessoa entende o assunto antes de você terminar a frase."], " de quem usa o ", ["Claude", "DN-08", "Falou o nome da ferramenta, o logo dela aparece girando ao seu lado."], ". Eu corrigi tudo e já tenho ", ["mais de dois mil", "DN-25", "O número rola até o valor, atrás da sua cabeça, enquanto você fala."], " seguidores. Quer aprender? ", ["Comenta quero", "DN-07", "A palavra cai em 3D na hora do convite. Fica claro o que a pessoa precisa fazer."], "."];
 const speech = $(".speech"), screen = $(".screen"), words = [], shots = []; let step = -1;
 TALK.forEach(p => { if (typeof p === "string") { const s = document.createElement("span"); s.textContent = p; s._n = words.length; speech.append(s); return; }
   const b = document.createElement("button"), n = words.length; b.textContent = p[0]; b.onclick = () => { if (calm) return show(n); const t = $(".talk"), top = t.getBoundingClientRect().top + scrollY; scrollTo({ top: top + (t.offsetHeight - innerHeight) * (n + .5) / 4 }); }; speech.append(b); words.push(b);
@@ -92,9 +95,9 @@ $$("dialog").forEach(d => { $(".close", d).onclick = () => d.close(); d.addEvent
 const dock = $(".dock"), listing = $("#listing");
 function toggle(c) { picks = picks.includes(c) ? picks.filter(x => x !== c) : [...picks, c]; sync(); }
 function sync() { mem.set("picks", picks); dock.hidden = !picks.length; $(".dock-n").textContent = picks.length === 1 ? "1 efeito" : `${picks.length} efeitos`; const t = $(".thumbs"), have = $$("img", t); have.forEach(i => { if (!picks.slice(-5).includes(i.dataset.c)) i.remove(); });
-  picks.slice(-5).forEach(c => { let i = $(`[data-c="${c}"]`, t); if (!i) { i = new Image(); i.src = `/assets/fx/${c}-s.jpg`; i.alt = ""; i.dataset.c = c; } t.append(i); });
+  picks.slice(-5).forEach(c => { let i = $(`[data-c="${c}"]`, t); if (!i) { i = new Image(); i.src = `/assets/fx/${c}-s.jpg${REV}`; i.alt = ""; i.dataset.c = c; } t.append(i); });
   $$(".card").forEach(a => { const on = picks.includes(a.dataset.code), b = $(".add", a), n = by[a.dataset.code].name; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", `Adicionar ${n} ao meu vídeo`); b.title = on ? "Tirar do meu vídeo" : "Adicionar ao meu vídeo"; });
-  const l = $("#l-items"); l.replaceChildren(...list().map((e, i) => { const li = document.createElement("li"); li.innerHTML = `<img alt="" src="/assets/fx/${e.code}-s.jpg"><span></span><button class="mv" aria-label="Subir"></button><button class="mv down" aria-label="Descer"></button><button class="x" aria-label="Tirar"></button>`; $("span", li).textContent = e.name; const [u, d, x] = $$("button", li); u.disabled = !i; d.disabled = i === picks.length - 1; const mv = o => { [picks[i], picks[i + o]] = [picks[i + o], picks[i]]; sync(); }; u.onclick = () => mv(-1); d.onclick = () => mv(1); x.onclick = () => toggle(e.code); return li; }));
+  const l = $("#l-items"); l.replaceChildren(...list().map((e, i) => { const li = document.createElement("li"); li.innerHTML = `<img alt="" src="/assets/fx/${e.code}-s.jpg${REV}"><span></span><button class="mv" aria-label="Subir"></button><button class="mv down" aria-label="Descer"></button><button class="x" aria-label="Tirar"></button>`; $("span", li).textContent = e.name; const [u, d, x] = $$("button", li); u.disabled = !i; d.disabled = i === picks.length - 1; const mv = o => { [picks[i], picks[i + o]] = [picks[i + o], picks[i]]; sync(); }; u.onclick = () => mv(-1); d.onclick = () => mv(1); x.onclick = () => toggle(e.code); return li; }));
   if (picks.length) $("#l-out").textContent = prompt(list(), vals, me); else if (listing.open) listing.close(); if (picks.length) glass(); }
 $(".dock-list").onclick = () => { sync(); listing.showModal(); }; $("#dock-clear").onclick = () => { picks = []; sync(); };
 $("#copy-all").onclick = $("#l-copy").onclick = ev => copy(ev.currentTarget, prompt(list(), vals, me));

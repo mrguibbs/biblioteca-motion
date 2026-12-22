@@ -26,7 +26,7 @@ export const FX = [
   f("DN-22", "tela", "Terminal", "terminal", "Ensinar algo que roda no Claude Code.", "Edite este vídeo com a skill motion-editing.", "cole este pedido", "Mostre só o comando que a pessoa precisa copiar."),
   f("DN-23", "tela", "Celulares ao lado", "phoneCard", "Mostrar um app ou o resultado no celular.", "print do seu app, print do resultado", "no aplicativo", "Mande os prints em pé. Eles ficam atrás dos seus ombros."),
   f("DN-24", "tela", "Notificação", "toast", "Avisar que algo chegou ou ficou pronto.", "Seu vídeo ficou pronto", "ficou pronto", "Se a mensagem for inventada, mantenha a etiqueta EXEMPLO."),
-  f("DN-25", "numero", "Número que rola", "numberRoll", "Falar um número grande.", "+1.250 seguidores", "mil duzentos e cinquenta", "Use números reais, ou mantenha a etiqueta EXEMPLO."),
+  f("DN-25", "numero", "Número que rola", "numberRoll", "Falar um número grande.", "+2.000 seguidores", "mais de dois mil", "Use só números reais. Se for um exemplo, peça a etiqueta EXEMPLO."),
   f("DN-26", "numero", "Anel de porcentagem", "ringMeter", "Mostrar uma porcentagem.", "72%", "setenta e dois por cento", "Fica no canto de cima, longe do rosto."),
   f("DN-27", "numero", "Barra de progresso", "progressPanel", "Mostrar algo sendo feito.", "EXPORTANDO", "está exportando", "Peça para a barra completar no fim da frase."),
   f("DN-28", "luz", "Placa de vidro", "liquidGlass", "Guardar uma frase importante na tela.", "Uma ideia por cena.", "anota isso", "Use uma frase curta. O fundo aparece distorcido pelo vidro."),

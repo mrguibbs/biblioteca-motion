@@ -34,7 +34,7 @@ There is nothing to install and no build step.
 ├── assets/
 │   ├── fx/                 # DN-01..32: .mp4 + .jpg, and small "-s" versions
 │   ├── fonts/              # Instrument Serif Italic
-│   ├── og-image.jpg        # link preview, 1200x630
+│   ├── og-image-2.jpg      # link preview, 1200x630
 │   └── icon-*.png, apple-touch-icon.png
 ├── dev-server.mjs          # local preview with video range support
 ├── vercel.json             # cache and security headers
@@ -47,6 +47,8 @@ There is nothing to install and no build step.
 1. Add the four files to `assets/fx/`: `DN-33.mp4`, `DN-33.jpg`, `DN-33-s.mp4`, `DN-33-s.jpg` (9:16, about 3 seconds, no sound).
 2. Add one line to `FX` in `js/data.js` with its code, category, name, function in the skill, when to use it, example text, cue and tip.
 3. Update the number 32 in `index.html`.
+
+When you replace an existing video, raise `REV` in `js/main.js`.
 
 ## 🫧 Liquid glass
 
